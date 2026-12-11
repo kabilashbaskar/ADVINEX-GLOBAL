@@ -1,3 +1,4 @@
+import Logo from "@/components/Logo";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { services } from "@/lib/services";
@@ -11,7 +12,7 @@ export default function Layout({children}:{children:React.ReactNode}){return <ht
 <footer><div className="ft">
 <div className="ft-cta"><h2>Let’s build something great together.</h2><Link href="/contact" className="btn">Get in touch</Link></div>
 <div className="ft-grid">
- <div className="ft-brand"><Link href="/" className="logo">ADVINE<b>X</b> GLOBAL</Link><p>Connecting talent. Empowering business. Driving innovation.</p></div>
+ <div className="ft-brand"><Link href="/" className="logo"><Logo/></Link><p>Connecting talent. Empowering business. Driving innovation.</p><p><a href="mailto:merlin@aoglobecareer.com">merlin@aoglobecareer.com</a></p></div>
  <div><h3>Services</h3>{services.map(s=><Link key={s.slug} href={`/services/${s.slug}`}>{s.name}</Link>)}</div>
  <div><h3>Company</h3><Link href="/about">About us</Link><Link href="/#industries">Industries</Link><Link href="/contact">Contact</Link></div>
 </div>

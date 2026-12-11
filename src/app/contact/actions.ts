@@ -18,7 +18,7 @@ export async function send(_:Result,form:FormData):Promise<Result>{
  const d=r.data,{SMTP_USER:user,SMTP_PASS:pass,MAIL_TO,DATABASE_URL}=process.env;
  let mailed=false,saved=false;
  if(user&&pass)try{
-  await nodemailer.createTransport({service:"gmail",auth:{user,pass}}).sendMail({from:`"ADVINEX Website" <${user}>`,to:MAIL_TO||user,replyTo:d.email,subject:`New enquiry: ${d.service} (${d.company})`,text:Object.entries(d).map(([k,v])=>`${k}: ${v}`).join("\n")});
+  await nodemailer.createTransport({service:"gmail",auth:{user,pass}}).sendMail({from:`"ADVINEX Website" <${user}>`,to:MAIL_TO||"merlin@aoglobecareer.com",replyTo:d.email,subject:`New enquiry: ${d.service} (${d.company})`,text:Object.entries(d).map(([k,v])=>`${k}: ${v}`).join("\n")});
   mailed=true}catch(e){console.error("Mail failed:",e)}
  else console.error("SMTP_USER / SMTP_PASS missing in .env");
  if(DATABASE_URL)try{await new PrismaClient().$transaction(async db=>{await db.contactEnquiry.create({data:d})});saved=true}catch(e){console.error("Database save failed:",e)}

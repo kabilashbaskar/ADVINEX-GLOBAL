@@ -1,5 +1,5 @@
 @import "tailwindcss";
-:root{--ink:#0a1230;--blue:#2f5bff;--violet:#8b5cf6;--sun:#ffb547;--mist:#f3f5ff}
+:root{--ink:#081a4b;--blue:#0757c9;--violet:#0a8fe0;--sun:#ffb547;--mist:#f3f5ff}
 @layer base{
 html{scroll-behavior:smooth;scroll-padding-top:5rem}
 body{color:#33405c;background:#fff;font-family:Manrope,system-ui,sans-serif;line-height:1.7;overflow-x:hidden}
@@ -42,7 +42,7 @@ footer{background:var(--ink);color:#aeb7d9;border-top:1px solid #ffffff1f}footer
 .cols a{display:block;width:fit-content;transition:.25s}.cols a:hover{color:var(--sun);translate:5px 0}.copy{padding-block:1.5rem}
 .progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:30;background:var(--sun);transform-origin:left;scale:0 1}
 @supports(animation-timeline:scroll()){.progress{scale:1;animation:grow linear;animation-timeline:scroll()}}
-.cursor{position:fixed;top:-16px;left:-16px;width:32px;height:32px;border:2px solid var(--violet);border-radius:50%;pointer-events:none;z-index:50;opacity:0;transition:transform .12s ease-out,scale .25s,background .25s}.cursor.big{scale:1.6;background:#8b5cf62b}
+.cursor{position:fixed;top:-16px;left:-16px;width:32px;height:32px;border:2px solid var(--violet);border-radius:50%;pointer-events:none;z-index:50;opacity:0;transition:transform .12s ease-out,scale .25s,background .25s}.cursor.big{scale:1.6;background:#0a8fe02b}
 .ripple{position:fixed;width:50px;height:50px;margin:-25px;border-radius:50%;border:3px solid var(--sun);pointer-events:none;z-index:50;animation:ripple .6s ease-out forwards}
 @media(max-width:1023px){.burger{display:block}.links{display:none;width:100%;flex-direction:column;align-items:flex-start;gap:1rem;padding-top:1rem;max-height:80svh;overflow:auto}.links.open{display:flex}
 .panel{position:static;width:100%;display:none}.drop{width:100%}.drop.open .panel{display:block}}
@@ -126,4 +126,11 @@ main,footer{text-align:center}
 .contact aside .steps{display:none}
 }
 @media(max-width:639px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.tile{padding:1rem .6rem;font-size:.85rem;display:grid;place-items:center;overflow-wrap:anywhere}.contact aside p{margin-bottom:.5rem}}
+}
+/* Logo */
+@layer components{
+.logo img{height:48px;width:auto;display:block}.logo .l-c,.nav.solid .logo .l-w,.nav:has(~main .page) .logo .l-w{display:none}
+.nav.solid .logo .l-c,.nav:has(~main .page) .logo .l-c{display:block}
+.ft-brand .logo{display:inline-block}.ft-brand .logo img{height:58px}
+.ft-brand a[href^="mailto"]{overflow-wrap:anywhere}
 }

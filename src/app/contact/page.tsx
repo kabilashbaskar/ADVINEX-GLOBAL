@@ -4,7 +4,7 @@ import { send } from "./actions";
 import { services } from "@/lib/services";
 import { team } from "@/lib/photos";
 // Add your real details here; empty ones stay hidden.
-const info={Email:"",Phone:"",Office:""};
+const info={Email:"merlin@aoglobecareer.com",Phone:"",Office:""};
 const fields=[["name","Full name","text","name"],["email","Business email","email","email"],["phone","Phone number","tel","tel"],["company","Company name","text","organization"],["country","Country","text","country-name"]];
 const faq=[["What happens after I send this?","Your enquiry reaches our team, and we reply to the email address you enter."],["Which service should I choose?","Pick the closest one. We can work out the right fit together."]];
 function Form({again}:{again:()=>void}){

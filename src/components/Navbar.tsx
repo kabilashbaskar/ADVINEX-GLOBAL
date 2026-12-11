@@ -1,4 +1,5 @@
 "use client";
+import Logo from "./Logo";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -12,7 +13,7 @@ export default function Navbar(){
   s();addEventListener("scroll",s,{passive:true});addEventListener("keydown",k);addEventListener("click",c);
   return()=>{removeEventListener("scroll",s);removeEventListener("keydown",k);removeEventListener("click",c)}},[]);
  return <header className={`nav ${solid||menu?"solid":""}`}><nav>
-  <Link href="/" className="logo">ADVINE<b>X</b> GLOBAL</Link>
+  <Link href="/" className="logo"><Logo/></Link>
   <button className="burger" aria-label="Menu" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?"✕":"☰"}</button>
   <div className={`links ${menu?"open":""}`} onClick={e=>{if((e.target as Element).closest("a"))close()}}>
    <Link href="/about">About us</Link>
