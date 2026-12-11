@@ -92,3 +92,38 @@ h1{font-size:clamp(1.75rem,8.5vw,2.4rem)}h2{font-size:1.6rem}
 .marquee li{padding:.6rem 1.2rem}
 }
 }
+/* Centered mobile and tablet layout */
+@layer components{
+.doc{max-width:48rem;margin:auto;background:var(--mist);border-radius:22px;padding:2rem}
+@media(max-width:1023px){
+main,footer{text-align:center}
+.links{align-items:center;text-align:center}.links>a,.drop>button{text-align:center}.panel{text-align:center}.panel a:hover{padding-left:.8rem}
+.hero p{margin-inline:auto}.hero .wrap{text-align:center}
+.steps li{flex-direction:column;gap:.5rem}
+.cols{grid-template-columns:minmax(0,1fr)}.cols a{margin-inline:auto}.cols>div{grid-column:1/-1}
+.contact aside{text-align:center}.panelbox{text-align:center}.panelbox input,.panelbox textarea{text-align:left}.panelbox label{text-align:left}.panelbox label.pick{text-align:center}
+.chip{margin:0 .3rem .6rem}.faq summary{text-align:left}.faq p{text-align:left}
+}
+@media(max-width:639px){.hero .btn{max-width:20rem;margin:0 auto .8rem}}
+}
+/* Footer */
+@layer components{
+.ft{max-width:74rem;margin:auto;padding:3.5rem 1.25rem 1.5rem}
+.ft-cta{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;justify-content:space-between;background:linear-gradient(120deg,var(--blue),var(--violet));border-radius:24px;padding:2.5rem}
+.ft-cta h2{margin:0;max-width:30rem}.ft-cta .btn{background:#fff;color:var(--ink)}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2.5rem 1rem;padding:3rem 0}
+.ft-grid h3{margin-bottom:.8rem;font-size:1rem}.ft-grid p{max-width:20rem;margin-top:.8rem}
+.ft-grid div:not(.ft-brand) a{display:block;padding:.35rem 0}.ft a:not(.btn):hover{color:var(--sun)}
+.ft-bottom{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;border-top:1px solid #ffffff1f;padding-top:1.5rem;font-size:.9rem}
+.ft-bottom a{margin-right:1.2rem}.ft-bottom a:last-child{margin:0}
+@media(max-width:1023px){.ft-cta,.ft-bottom{justify-content:center;flex-direction:column;align-items:center}.ft-grid{grid-template-columns:1fr 1fr}.ft-brand{grid-column:1/-1}.ft-grid p{margin-inline:auto}}
+@media(max-width:639px){.ft-cta{padding:2rem 1.25rem}}
+}
+/* Compact steps and tiles on small screens */
+@layer components{
+@media(max-width:1023px){
+.steps{max-width:28rem;margin:auto}.steps li{flex-direction:row;gap:.9rem;text-align:left;background:var(--mist);color:var(--ink);padding:.8rem 1rem;border-radius:16px;margin:.6rem 0}
+.contact aside .steps{display:none}
+}
+@media(max-width:639px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.tile{padding:1rem .6rem;font-size:.85rem;display:grid;place-items:center;overflow-wrap:anywhere}.contact aside p{margin-bottom:.5rem}}
+}
