@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ADVINEX GLOBAL — stage 1
 Next.js App Router, TypeScript, Tailwind, Prisma, PostgreSQL.
 
@@ -16,3 +17,6 @@ Static pages from `src/lib/services.ts`; contact form → server action → Zod 
 
 ## Not built yet
 Admin dashboard, authentication/roles, careers and applications, other database models, migrations/seed, sitemap/robots/schema, social images, automated tests, imagery, animation.
+=======
+# ADVINEX-GLOBAL
+>>>>>>> 988b2c6f3ae7d4adf11d7bfa87e35ee8ae57b740
